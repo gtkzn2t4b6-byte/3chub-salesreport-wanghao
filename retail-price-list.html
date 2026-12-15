@@ -6,17 +6,17 @@
   <title>零售价格单 | 3C HUB</title>
   <style>
     :root {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif;
-      color: #000; background: #fff; color-scheme: light;
-      --ink: #000; --muted: #000; --accent: #000; --line: #dce6e2;
-      --soft: #edf6f2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #0f172b; background: #fff; color-scheme: light;
+      --ink: #0f172b; --muted: #334155; --accent: #0f172b; --line: #e2e8f0;
+      --soft: #f8fafc; --row-alt: #fafafb;
     }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { max-width: 1110px; margin: auto; padding: clamp(20px, 5vw, 60px) clamp(16px, 5vw, 50px) 36px; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px;
       padding: 0 0 clamp(18px, 4vw, 30px); border-bottom: 1px solid var(--line); background: #fff; }
-    .shop { display: inline-block; padding: 5px 9px; border: 1px solid #cee2d8; border-radius: 6px;
+    .shop { display: inline-block; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px;
       color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .09em; }
     h1 { margin: 12px 0 0; font-size: clamp(1.65rem, 5vw, 2.7rem); line-height: 1.13; }
     h1 small { display: block; margin-top: 7px; color: var(--muted); font-size: .48em; font-weight: 550; }
@@ -24,18 +24,18 @@
     .dates time { display: block; margin-top: 3px; color: var(--ink); font-size: .85rem; font-weight: 650; }
     .filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 12px;
       padding: 15px; margin: 20px 0 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
-      box-shadow: 0 3px 10px rgb(23 42 41 / 4%); }
+      box-shadow: 0 3px 10px rgb(15 23 43 / 4%); }
     label { display: grid; gap: 6px; min-width: 0; color: var(--muted); font-size: .82rem; font-weight: 650; }
-    input, select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 11px; border: 1px solid #a6b8b1;
+    input, select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 11px; border: 1px solid #cbd5e1;
       border-radius: 7px; background: #fff; font: inherit; font-size: 16px; color: var(--ink); }
     input::placeholder { color: var(--ink); opacity: 1; }
-    :focus-visible { outline: 3px solid #0c7560; outline-offset: 2px; }
+    :focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
     #result-count { margin: 0 0 9px; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
-    .prices { background: #fff; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+    .prices { background: #fff; border-block: 1px solid var(--line); }
     table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
     th, td { padding: 14px 14px; text-align: left; overflow-wrap: anywhere; }
-    thead { color: var(--muted); background: #fff; font-size: .82rem; }
-    thead th { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid var(--line); }
+    thead { color: var(--ink); background: var(--soft); font-size: .9rem; font-weight: 700; }
+    thead th { position: sticky; top: 0; z-index: 1; background: var(--soft); border-bottom: 1px solid var(--line); }
     thead th:nth-child(n+2) { text-align: right; width: 16%; }
     thead th:nth-child(2) { width: 20%; }
     .sort-header { padding-top: 0; padding-bottom: 0; }
@@ -46,10 +46,12 @@
     .sort-mark::after { content: "↕"; color: var(--ink); }
     [aria-sort="ascending"] .sort-mark::after { content: "↑"; }
     [aria-sort="descending"] .sort-mark::after { content: "↓"; }
+    tbody { font-size: 1rem; line-height: 1.5; }
+    tbody tr:nth-child(even of :not([hidden])) { background: var(--row-alt); }
     tbody th { font-weight: 650; }
     td { text-align: right; font-variant-numeric: tabular-nums; }
-    .price { color: var(--accent); font-size: 1.07rem; font-weight: 750; }
-    .stock { color: var(--ink); font-weight: 650; }
+    .price { color: var(--ink); font-weight: 650; }
+    .stock { color: var(--ink); font-weight: 400; }
     [data-warehouse=""] td[data-label="Warehouse"], [data-stores=""] td[data-label="Stores"] { color: var(--muted); font-weight: 400; }
     tbody tr + tr > * { border-top: 1px solid var(--line); }
     .brand { display: block; margin-bottom: 4px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .05em; }
@@ -80,7 +82,7 @@
       tbody th { grid-column: 1 / -1; padding: 0 0 9px; }
       tbody td, tbody tr + tr > td { padding: 8px 4px 0; text-align: left; border-top: 1px solid var(--line); font-size: .94rem; }
       td:first-of-type { padding-left: 0; }
-      td::before { content: attr(data-label); display: block; padding-bottom: 3px; color: var(--ink); font-size: .74rem; font-weight: 550; }
+      td::before { content: attr(data-label); display: block; padding-bottom: 3px; color: var(--muted); font-size: .74rem; font-weight: 550; }
       .promo { margin-left: 0; }
     }
   </style>
